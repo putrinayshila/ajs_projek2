@@ -1,37 +1,63 @@
-# Adji Jati Sulthan
+# ADJI JATI SULTHAN
 
 ## 1. Deskripsi Project
-Adji Jati Sulthan merupakan aplikasi Backend REST API untuk mengelola penjualan produk ukiran kayu jati.
 
-Aplikasi ini menyediakan fitur pengelolaan produk, stok, pesanan, serta autentikasi pengguna dengan hak akses Admin dan User.
+Adji Jati Sulthan merupakan aplikasi Backend REST API untuk mengelola produk ukiran kayu jati, stok produk, dan pesanan pelanggan.
 
-## 2. Teknologi yang Digunakan
+Aplikasi ini dibuat untuk membantu proses pengelolaan produk dan pemesanan agar lebih terstruktur. Sistem memiliki dua jenis pengguna, yaitu Admin dan User.
+
+## 2. Tujuan Project
+
+- Mempermudah pengelolaan data produk ukiran kayu jati.
+- Mempermudah pengelolaan stok produk.
+- Mempermudah pelanggan dalam melakukan pemesanan.
+- Mengelola data pesanan dan pembayaran uang muka (DP).
+
+## 3. Teknologi yang Digunakan
+
 - Node.js
 - Express.js
 - MySQL
-- Sequelize / MySQL2 (sesuaikan dengan konfigurasi project)
+- MySQL2
+- dotenv
 - JSON Web Token (JWT)
 - Multer
+- Postman
+- Laragon
 
-## 3. Fitur Aplikasi
-- Register dan Login pengguna.
-- Autentikasi menggunakan JWT.
-- Hak akses Admin dan User.
-- Melihat data produk.
-- Menambahkan, mengubah, dan menghapus produk.
-- Mengelola pesanan pelanggan.
-- Upload bukti pembayaran DP.
+## 4. Fitur Aplikasi
 
-## 4. Persyaratan Instalasi
-Sebelum menjalankan project, pastikan sudah menginstal:
-- Node.js dan npm.
-- MySQL.
-- Laragon (untuk menjalankan database MySQL).
-- Postman (untuk menguji API).
+### Admin
+- Login sebagai Admin.
+- Melihat seluruh data produk.
+- Menambahkan produk.
+- Mengubah data produk.
+- Menghapus produk.
+- Melihat data pesanan pelanggan.
+- Mengelola pesanan.
 
-## 5. Cara Instalasi dan Menjalankan Project
+### User
+- Register akun.
+- Login sebagai User.
+- Melihat produk.
+- Melakukan pemesanan.
+- Mengunggah bukti pembayaran DP.
+
+## 5. Persyaratan Instalasi
+
+Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
+
+1. Node.js dan npm.
+2. MySQL.
+3. Laragon.
+4. Visual Studio Code.
+5. Postman.
+
+## 6. Cara Instalasi Project
 
 ### Langkah 1: Clone Repository
+
+Buka terminal dan jalankan:
 
 ```bash
 git clone https://github.com/putrinayshila/ajs_projek2.git
@@ -45,29 +71,60 @@ cd ajs_projek2
 
 ### Langkah 3: Install Dependencies
 
+Jalankan perintah:
+
 ```bash
 npm install
 ```
 
-### Langkah 4: Konfigurasi Database
+Perintah tersebut digunakan untuk menginstal seluruh package yang dibutuhkan oleh project berdasarkan package.json.
 
-1. Jalankan MySQL melalui Laragon.
-2. Buka phpMyAdmin.
-3. Buat database sesuai nama database yang digunakan pada konfigurasi project.
-4. Sesuaikan konfigurasi koneksi database pada file `.env` atau `config/db.js`.
+## 7. Konfigurasi Database MySQL
 
-### Langkah 5: Konfigurasi Environment
+### Langkah 1: Menjalankan MySQL
 
-Buat file `.env` pada folder utama project.
+1. Buka Laragon.
+2. Klik Start All.
+3. Pastikan MySQL sudah berjalan.
 
-Isi variabel environment sesuai kebutuhan pada kode project, seperti:
-- PORT
-- Konfigurasi database
-- JWT_SECRET
+### Langkah 2: Membuat Database
 
-Jangan membagikan file `.env` karena berisi informasi rahasia.
+1. Buka phpMyAdmin.
+2. Buat database baru.
+3. Gunakan nama database sesuai konfigurasi project.
+4. Pastikan database sudah berhasil dibuat.
 
-### Langkah 6: Jalankan Server
+## 8. Konfigurasi Environment (.env)
+
+Buat file `.env` di folder utama project, sejajar dengan `index.js`.
+
+Contoh isi file:
+
+```env
+PORT=5000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=nama_database
+JWT_SECRET=isi_secret_key_sendiri
+```
+
+Keterangan:
+
+- PORT: Port yang digunakan server.
+- DB_HOST: Host database MySQL.
+- DB_USER: Username database.
+- DB_PASSWORD: Password database.
+- DB_NAME: Nama database.
+- JWT_SECRET: Secret key untuk autentikasi JWT.
+
+Sesuaikan seluruh nilai dengan konfigurasi komputer masing-masing.
+
+**Penting:** File `.env` tidak boleh diunggah ke GitHub karena berisi informasi rahasia.
+
+## 9. Menjalankan Project
+
+Setelah database dan environment selesai dikonfigurasi, jalankan:
 
 ```bash
 npm start
@@ -80,9 +137,9 @@ Server running di http://localhost:5000
 Berhasil terhubung ke database MySQL!
 ```
 
-## 6. Pengujian API
+## 10. Pengujian API Menggunakan Postman
 
-API dapat diuji menggunakan Postman.
+Aplikasi dapat diuji menggunakan Postman.
 
 Base URL:
 
@@ -90,27 +147,25 @@ Base URL:
 http://localhost:5000
 ```
 
-Gunakan endpoint sesuai konfigurasi pada folder `routes`.
+Pengujian dilakukan dengan mengirimkan request sesuai endpoint yang tersedia pada folder routes.
 
-## 7. Struktur Folder
+Gunakan token JWT pada bagian Authorization untuk endpoint yang membutuhkan autentikasi.
+
+## 11. Struktur Folder Project
 
 ```text
 ajs_projek2/
+│
 ├── config/
+│   └── db.js
+│
 ├── controllers/
+│   ├── auth.controller.js
+│   ├── pesanan.controller.js
+│   └── produk.controller.js
+│
 ├── middleware/
-├── models/
-├── routes/
-├── uploads/
-├── .gitignore
-├── index.js
-├── package.json
-├── package-lock.json
-└── README.md
-```
-
-## 8. Repository GitHub
-
-https://github.com/putrinayshila/ajs_projek2
-
-Repository ini berisi source code lengkap dan riwayat commit pengembangan project Adji Jati Sulthan.
+│   ├── IsAdmin.js
+│   ├── IsUser.js
+│   ├── authorize.js
+│   └── upload
