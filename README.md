@@ -1,0 +1,1 @@
+# ajs_projek2
